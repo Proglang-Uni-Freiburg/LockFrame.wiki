@@ -21,8 +21,7 @@ cmake -DCMAKE_BUILD_TYPE=Release -DCOLLECT_STATISTICS=true . && cmake --build .
 Des weiteren bietet der PWRUNDEAD-Detektor eine Kompilierzeit-Variable an, um ein Größenlimit der Vector-Clocks für jede einzelne Abhängigkeit zu setzen. Dieses ist standardmäßig auf 5 gesetzt. Möchten Sie dieses ändern, benutzen Sie `DPWRUNDEADDETECTOR_VC_PER_DEP_LIMIT`:
 
 ```sh
-cmake -DCMAKE_BUILD_TYPE=Release -DPWRUND  
-EADDETECTOR_VC_PER_DEP_LIMIT=5 -DCOLLECT_STATISTICS=true . && cmake --build .
+cmake -DCMAKE_BUILD_TYPE=Release -DPWRUNDEADDETECTOR_VC_PER_DEP_LIMIT=5 -DCOLLECT_STATISTICS=true . && cmake --build .
 ```
 
 ### Benutzung

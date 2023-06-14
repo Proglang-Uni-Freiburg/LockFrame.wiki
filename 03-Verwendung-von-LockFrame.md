@@ -1,16 +1,20 @@
+# Allgemeine Verwendung
 ## Existierende Detektoren
-Im Rahmen der Bachelorarbeit von Jan Metzger wurden bereits mehrere Detektoren implementiert, um diese effektiv vergleichen zu können. Eine vollständige Auflistung dieser Detektoren finden Sie hier: [[04 Tools & Benutzung#Liste von Detektoren]].
+Im Rahmen der Bachelorarbeit von Jan Metzger wurden bereits mehrere Detektoren implementiert, um diese effektiv vergleichen zu können. Eine vollständige Auflistung dieser Detektoren finden Sie hier: [04 Tools & Benutzung#Liste von Detektoren](https://github.com/Proglang-Uni-Freiburg/LockFrame/wiki/04-Tools-&-Benutzung#liste-von-detektoren).
+
 Um einen oder mehrere Detektoren mittels dem Reader auszuführen, sollten deren Namen als Argumente vor der zu analysierenden Trace-Datei angegeben werden. So wird das folgende Beispiel die Detektoren PWR und PWRUndead auf traceFile.txt ausführen:
 
 ```sh
 ./reader -d PWR -d PWRUndead ./path/to/trace/traceFile.txt
 ```
 
-Für weitere Argumente und Informationen über den Reader beachten Sie bitte den Abschnitt [[04 Tools & Benutzung#Benutzung des Readers]].
+Für weitere Argumente und Informationen über den Reader beachten Sie bitte den Abschnitt [04 Tools & Benutzung#Benutzung des Readers](https://github.com/Proglang-Uni-Freiburg/LockFrame/wiki/04-Tools-&-Benutzung#benutzung-des-readers).
 
 ## Neue Detektoren implementieren
 Um weitere Detektoren in LockFrame zu implementieren, müssen Sie das Detector-Interface (siehe `detector.hpp`) vollständig implementieren. 
-_Beachten Sie hierbei bitte sämtliche Informationen in [[04 Tools & Benutzung#Neue Detektoren implementieren]]._
+_Beachten Sie hierbei bitte sämtliche Informationen in [04 Tools & Benutzung#Neue Detektoren implementieren](https://github.com/Proglang-Uni-Freiburg/LockFrame/wiki/04-Tools-&-Benutzung#neue-detektoren-implementieren)._
+
+
 
 
 # Typische Workflows
@@ -125,7 +129,7 @@ Der folgende Workflow bezieht sich auf die Datei `example_createEventTypeGraph.p
 Dieses Beispiel soll lediglich eine mögliche Herangehensweise an die weitere Verarbeitung von den herausgegebenen Dateien darstellen.
 Hierzu ziehen wir den Detektor PWROptimized4 heran, um die gemeldeten Trace-Vorkommnisse zu nutzen.
 
-Der Detektor und das Ausgabeformat werden entsprechend erneut verändert, indem wir das CSV-Ausgabeformat benutzen und den Detektor ändern (vgl. [[#Standardisierte Analyse von mehreren Trace-Dateien]]):
+Der Detektor und das Ausgabeformat werden entsprechend erneut verändert, indem wir das CSV-Ausgabeformat benutzen und den Detektor ändern (vgl. [Standardisierte Analyse von mehreren Trace-Dateien](#standardisierte-analyse-von-mehreren-trace-dateien)):
 
 ```Python
 args = ['./reader', '-o', READER_OUT_PATH, '--no-console', '-v', "--std", "--csv", "-d PWROptimized4", filePath]
@@ -183,6 +187,6 @@ def collect_and_plot_results():
 	plt.savefig(pathlib.Path(__file__).parent.joinpath('eventtypes.png'), bbox_inches='tight')  
 	plt.close()
 ```
-![[eventtypes.png]]
+![Exemplarische Ausgabe des Python-Skripts.](https://github.com/Proglang-Uni-Freiburg/LockFrame/wiki/img/eventtypes.png)
 
 Ähnliche Analyse kann über sämtliche erhobenen Statistiken und erkannten Data-Races über ähnliche Methodik erfolgen.

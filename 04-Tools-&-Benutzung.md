@@ -35,8 +35,11 @@ EADDETECTOR_VC_PER_DEP_LIMIT=5 -DCOLLECT_STATISTICS=true . && cmake --build .
 #### Detektorauswahl
 Detektoren werden mittels der Option -d, gefolgt von dem Namen des Detektors, ausgewählt.
 Es ist möglich, mehrere Detektoren anzugeben. Die Detektoren werden in der Auftrittsreihenfolge sequentiell ausgeführt.
+
 Da die Detektoren unterschiedliche interne Repräsentationen der Events haben, wird hierfür die Trace-Datei für jeden Detektor vollständig ausgelesen.
+
 Das folgende Beispiel würde die Datei trace.txt im selben Verzeichnis mit den Detektoren PWR und PWRUNDEAD analysieren.
+
 Alle aktuell implementierten Detektoren sind auf der [Liste von Detektoren](#liste-von-detektoren) zu finden. Um weitere Detektoren einzuführen, beachten Sie bitte die Informationen in [Neue Detektoren implementieren](#neue-detektoren-implementieren).
 
 ```sh
@@ -93,7 +96,9 @@ class MyDetector: public Detector {
 }
 ```
 Dies ermöglicht es, den Detector für LockFrame verfügbar zu machen. 
+
 Wenn Sie Ihren Detektor im existierenden Reader verwenden wollen, lesen Sie bitte bei [Detektor im Reader verfügbar machen](#detektor-im-reader-verfügbar-machen) weiter. 
+
 Wenn Sie das LockFrame alleinstehend verwenden wollen, geht es stattdessen bei [#Detektor einer Lockframe-Instanz zuweisen / Manuelle Ausführung](#detektor-einer-lockframe-instanz-zuweisen--manuelle-ausf%C3%BChrung) weiter.
 
 ### Detektor im Reader verfügbar machen
@@ -145,11 +150,14 @@ typedef struct
 } DataRace;
 ```
 Die Datentypen sind äquivalent zu denen aus dem Reiter [Event-Meldungen](#2-event-meldungen), und werden intern als `int` repräsentiert. Dabei bilden thread_id_1 und thread_id_2 die Threads, die in Konflikt getreten sind, ab.
+
 Um ein Data Race / eine Erkennung zu melden, wird `report_race` verwendet.
 `void report_race(DataRace race)` nimmt hierbei das fertige struct-kompatible Objekt entgegen.
 
 #### Berechnung von Data Races
-`get_races()` wird einmalig nach dem vollständigen Auslesen der Trace-Datei ausgeführt. Diese ruft die gleich benannte Funktion `get_races()` der Detektorimplementierung auf, welche eventuell weitere notwendige Analyse auf den ausgelesenen Trace-Daten durchführt. Am Ende der Analyse werden alle mit `report_race` gemeldeten Konflikte als `std::vector<DataRace>` herausgegeben.
+`get_races()` wird einmalig nach dem vollständigen Auslesen der Trace-Datei ausgeführt. Diese ruft die gleich benannte Funktion `get_races()` der Detektorimplementierung auf, welche eventuell weitere notwendige Analyse auf den ausgelesenen Trace-Daten durchführt. 
+
+Am Ende der Analyse werden alle mit `report_race` gemeldeten Konflikte als `std::vector<DataRace>` herausgegeben.
 Von dem direkten Auslesen oder Beschreiben von `LockFrame->races` wird abgeraten.
 
 ### Detektor einer Lockframe-Instanz zuweisen / Manuelle Ausführung
@@ -157,6 +165,7 @@ Von dem direkten Auslesen oder Beschreiben von `LockFrame->races` wird abgeraten
 
 Um eine Lockframe-Instanz funktionstüchtig zu machen, muss diese einen instanzierten Detektor zugewiesen bekommen.
 Dies geschieht mittels `set_detector(*detector)`.
+
 Nach der Instanzierung sind alle Funktionen des Detektors über die zuvor angegebenen Funktionen erreichbar.
 
 ```c++
@@ -184,7 +193,10 @@ resource_intensive_collection();
 ```
 
 Um Statistiken zu erheben, wird `report_statistic()` vom LockFrame angeboten. Statistiken werden grundsätzlich als ein Schlüssel-Wert-Paar angegeben, wobei der Schlüssel grundsätzlich durch ein `std::string` repräsentiert wird, und der Wert entweder als `std::string` oder hierzu konvertierbares Objekt repräsentiert wird.
+
 Die aktuelle Implementierung besitzt Overloads für Objekte des Typs `size_t`, und `std::vector<size_t>`. Sämtliche Werte sollten jedoch zum Zeitpunkt des Meldens string-kompatibel sein.
+
 `report_statistic(StatisticReport report)`
+
 `report_statistic(std::string key, std::string value)`
 

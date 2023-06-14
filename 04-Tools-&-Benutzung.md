@@ -37,7 +37,7 @@ Detektoren werden mittels der Option -d, gefolgt von dem Namen des Detektors, au
 Es ist möglich, mehrere Detektoren anzugeben. Die Detektoren werden in der Auftrittsreihenfolge sequentiell ausgeführt.
 Da die Detektoren unterschiedliche interne Repräsentationen der Events haben, wird hierfür die Trace-Datei für jeden Detektor vollständig ausgelesen.
 Das folgende Beispiel würde die Datei trace.txt im selben Verzeichnis mit den Detektoren PWR und PWRUNDEAD analysieren.
-Alle aktuell implementierten Detektoren sind auf der [[#Liste von Detektoren]] zu finden. Um weitere Detektoren einzuführen, beachten Sie bitte die Informationen in [[#Neue Detektoren implementieren]].
+Alle aktuell implementierten Detektoren sind auf der [Liste von Detektoren](#liste-von-detektoren) zu finden. Um weitere Detektoren einzuführen, beachten Sie bitte die Informationen in [Neue Detektoren implementieren](#neue-detektoren-implementieren).
 
 ```sh
 ./reader -d PWR -d PWRUNDEAD trace.txt
@@ -80,9 +80,9 @@ Der Reader implementiert die folgenden Optionen, um die Ausführung zu beeinflus
 Um Statistikerhebung in Detektoren und im Reader selbst zu aktivieren, muss dieser mit `-DCOLLECT_STATISTICS` kompiliert werden.
 
 Statistiken werden, genau wie gefundene Konflikte, auf `stdout` ausgegeben. (außer wenn --no-console gesetzt wurde.)
-Wenn Sie eigene Detektoren implementieren möchten, beachten Sie bitte auch den Abschnitt [[#Statistiken zur Laufzeit erheben]].
+Wenn Sie eigene Detektoren implementieren möchten, beachten Sie bitte auch den Abschnitt [Statistiken zur Laufzeit erheben](#statistiken-zur-laufzeit-erheben).
 
-Manche implementierte Detektoren im Repository erheben einzelne Statistiken. Diese werden ebenso in `stdout` herausgegeben. Sollte ein Ausgabeverzeichnis (siehe [[#Flaggen]]) aktiviert sein, werden weitere Dateien erzeugt, um die vom Detektor erhobenen Statistiken festzuhalten.
+Manche implementierte Detektoren im Repository erheben einzelne Statistiken. Diese werden ebenso in `stdout` herausgegeben. Sollte ein Ausgabeverzeichnis (siehe [Flaggen](#flaggen)) aktiviert sein, werden weitere Dateien erzeugt, um die vom Detektor erhobenen Statistiken festzuhalten.
 
 ## Neue Detektoren implementieren
 Um einen neuen Detektor für LockFrame zu erstellen, müssen Sie das `Detector`-Interface (siehe `detector.hpp`) vollständig implementieren. 
@@ -93,8 +93,8 @@ class MyDetector: public Detector {
 }
 ```
 Dies ermöglicht es, den Detector für LockFrame verfügbar zu machen. 
-Wenn Sie Ihren Detektor im existierenden Reader verwenden wollen, lesen Sie bitte bei [[#Detektor im Reader verfügbar machen]] weiter. 
-Wenn Sie das LockFrame alleinstehend verwenden wollen, geht es stattdessen bei [[#Detektor einer Lockframe-Instanz zuweisen / Manuelle Ausführung]] weiter.
+Wenn Sie Ihren Detektor im existierenden Reader verwenden wollen, lesen Sie bitte bei [Detektor im Reader verfügbar machen](#detektor-im-reader-verfügbar-machen) weiter. 
+Wenn Sie das LockFrame alleinstehend verwenden wollen, geht es stattdessen bei [#Detektor einer Lockframe-Instanz zuweisen / Manuelle Ausführung](#detektor-einer-lockframe-instanz-zuweisen--manuelle-ausf%C3%BChrung) weiter.
 
 ### Detektor im Reader verfügbar machen
 Die Datei `reader.cpp` enthält eine `std::unordered_map<std::string, Detector *> detectors`.  Damit ein implementierter Detektor von dem Reader ausgeführt werden kann, sollte dieser mit einem identifizierenden String ohne Leerzeichen benannt werden, und instanziert werden:
@@ -153,7 +153,7 @@ Um ein Data Race / eine Erkennung zu melden, wird `report_race` verwendet.
 Von dem direkten Auslesen oder Beschreiben von `LockFrame->races` wird abgeraten.
 
 ### Detektor einer Lockframe-Instanz zuweisen / Manuelle Ausführung
-**Bitte beachten Sie:** Dieser Schritt ist nur relevant, wenn Sie Ihren Detektor außerhalb von dem normalen Aufruf im Reader ausführen möchten. Die normale Ausführung des Readers übernimmt diesen Schritt, sofern Sie diesen wie in [[#Detektor im Reader verfügbar machen]] beschrieben hinzugefügt haben.
+**Bitte beachten Sie:** Dieser Schritt ist nur relevant, wenn Sie Ihren Detektor außerhalb von dem normalen Aufruf im Reader ausführen möchten. Die normale Ausführung des Readers übernimmt diesen Schritt, sofern Sie diesen wie in [Detektor im Reader verfügbar machen](#detektor-im-reader-verfügbar-machen) beschrieben hinzugefügt haben.
 
 Um eine Lockframe-Instanz funktionstüchtig zu machen, muss diese einen instanzierten Detektor zugewiesen bekommen.
 Dies geschieht mittels `set_detector(*detector)`.
